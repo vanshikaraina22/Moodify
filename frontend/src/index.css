@@ -1,0 +1,157 @@
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black text-white;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    font-family: 'Rajdhani', sans-serif;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .cosmic-bg {
+    background: radial-gradient(ellipse at center, rgba(26, 26, 46, 0.8) 0%, rgba(22, 33, 62, 0.9) 50%, rgba(15, 52, 96, 1) 100%);
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 8px #e94560, 0 0 15px #e94560, 0 0 20px #e94560;
+  }
+  
+  .cosmic-button {
+    @apply bg-gradient-to-r from-cosmic-glow to-cosmic-comet text-white font-bold py-3 px-8 rounded-full;
+    @apply transform transition-all duration-300 hover:scale-105;
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.4);
+  }
+  
+  .cosmic-button:hover {
+    box-shadow: 0 0 25px rgba(233, 69, 96, 0.6);
+  }
+  
+  .glassmorphism-card {
+    @apply bg-cosmic-secondary/20 backdrop-blur-md;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(233, 69, 96, 0.2);
+  }
+  
+  .nav-link {
+    @apply relative;
+  }
+  
+  .nav-link:hover span {
+    @apply w-full;
+  }
+  
+  .futuristic-title {
+    font-family: 'Orbitron', monospace;
+  }
+  
+  .futuristic-body {
+    font-family: 'Rajdhani', sans-serif;
+  }
+  
+  .social-link {
+    @apply relative;
+  }
+  
+  .social-link:hover {
+    filter: drop-shadow(0 0 8px #e94560);
+  }
+  
+  .star {
+    @apply absolute w-2 h-2 bg-cosmic-star rounded-full;
+    animation: twinkle 1.5s ease-in-out infinite;
+  }
+  
+  .planet {
+    @apply absolute rounded-full;
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .comet {
+    @apply absolute w-1 h-1 bg-cosmic-comet rounded-full;
+    animation: orbit 20s linear infinite;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .bg-cosmic-gradient {
+    background: black;
+  }
+
+  /* simple entrance helpers for overlays */
+  @keyframes fadeIn {
+    from { opacity: 0 }
+    to { opacity: 1 }
+  }
+  @keyframes slideUp {
+    from { transform: translateY(12px); opacity: 0 }
+    to { transform: translateY(0); opacity: 1 }
+  }
+  .animate-fade-in { animation: fadeIn 300ms ease-out both }
+  .animate-slide-up { animation: slideUp 300ms ease-out both }
+
+  /* Neon chat bubble helpers */
+  .bubble-ai {
+    background: rgba(10, 12, 22, 0.6);
+    border: 1px solid rgba(233, 69, 96, 0.35);
+    box-shadow: 0 0 10px rgba(233, 69, 96, 0.25), 0 0 22px rgba(147, 51, 234, 0.2);
+  }
+  .bubble-user {
+    background: linear-gradient(135deg, rgba(59,130,246,0.85), rgba(147,51,234,0.85));
+    color: #fff;
+    box-shadow: 0 0 12px rgba(59,130,246,0.35), 0 0 24px rgba(147,51,234,0.25);
+  }
+  @keyframes messageIn {
+    from { opacity: 0; transform: translateY(8px) }
+    to { opacity: 1; transform: translateY(0) }
+  }
+  .animate-message-in { animation: messageIn 220ms ease-out both }
+
+  /* Twinkling starfield background (full-screen) */
+  .starfield {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at bottom, rgba(2,6,23,1) 0%, rgba(3,7,18,1) 60%);
+    overflow: hidden;
+  }
+  .starfield .star {
+    position: absolute;
+    border-radius: 9999px;
+    animation-name: starTwinkle;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    will-change: opacity, transform;
+    box-shadow: 0 0 6px rgba(174,230,255,0.35);
+  }
+  @keyframes starTwinkle {
+    0% { opacity: 0.35; transform: translateZ(0) scale(1) }
+    25% { opacity: 0.65; transform: translateZ(0) scale(1.05) }
+    50% { opacity: 0.5; transform: translateZ(0) scale(0.98) }
+    75% { opacity: 0.75; transform: translateZ(0) scale(1.04) }
+    100% { opacity: 0.4; transform: translateZ(0) scale(1) }
+  }
+}

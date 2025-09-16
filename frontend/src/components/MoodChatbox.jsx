@@ -160,32 +160,6 @@ const MoodChatbox = ({ isDarkMode = true }) => {
     setMessages(prev => [...prev, userMessage])
     setInputMessage('')
     setIsLoading(true)
-    try {
-      const response = await simulateAIResponse(inputMessage)
-      setMessages(prev => [...prev, { text: response, sender: 'ai' }])
-    } catch (error) {
-      setMessages(prev => [...prev, { text: "Sorry, I'm having trouble connecting right now.", sender: 'ai' }])
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  const simulateAIResponse = async (message) => {
-    // Simulate API delay
-    await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 1000))
-    
-    // Simple mood detection responses
-    const responses = [
-      "That sounds interesting! Tell me more about how you're feeling right now.",
-      "I can sense some emotions in your message. What's been on your mind lately?",
-      "Thanks for sharing! What kind of music usually helps you feel better?",
-      "I'm here to help you explore your mood. What activities make you feel most alive?",
-      "That's a great insight! How would you describe your energy level today?",
-      "I'm listening! What's been the highlight of your day so far?",
-      "Your feelings matter. What would you like to do to improve your mood right now?"
-    ]
-    
-    return responses[Math.floor(Math.random() * responses.length)]
   }
 
   const handleKeyPress = (e) => {

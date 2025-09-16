@@ -57,20 +57,7 @@ const ChatInterface = () => {
 
         {/* Bottom input docked inside container */}
         <div className="fixed left-1/2 -translate-x-1/2 bottom-6 w-[92%] md:w-[70%] lg:w-[65%] xl:w-[60%] 2xl:w-[50%]">
-          <div className="flex items-center gap-2 px-2 py-2">
-            <input
-              type="text"
-              value={inputMessage}
-              onChange={(e) => setInputMessage(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-              placeholder="Type your message..."
-              className="flex-1 bg-black/60 outline-none text-white placeholder-gray-400 px-4 py-3 rounded-full border border-white/20"
-            />
-            <button onClick={handleSendMessage} className="group relative text-sm px-6 py-2 overflow-hidden rounded-full transform transition-all duration-300 hover:scale-105 futuristic-body bg-gradient-to-r from-cosmic-glow via-cosmic-comet to-cosmic-planet text-white font-bold">
-              <span className="relative z-10">Send</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-cosmic-glow via-cosmic-comet to-cosmic-planet opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
-            </button>
-          </div>
+
         </div>
 
         {/* Guided assessment now inline and always visible */}
